@@ -1,0 +1,20 @@
+name: config-validate-demo
+summary: Demo charm for easy_config validation library
+maintainers:
+  - gulsum.atici@canonical.com
+description: |
+  A simple charm that validates configuration using a reusable easy_config library.
+  It showcases field validators, normalizers, and cross-field rules.
+type: charm
+bases:
+  - build-on:
+      - name: ubuntu
+        channel: "24.04"
+    run-on:
+      - name: ubuntu
+        channel: "24.04"
+peers:
+  cluster:
+    interface: cluster
+requires: {}
+provides: {}

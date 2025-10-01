@@ -1,0 +1,35 @@
+options:
+  bucket:
+    type: string
+    description: Optional storage bucket (3–63, lowercase/digits/-/.)
+  credentials:
+    type: string
+    description: Juju secret ID (NOT the plaintext content)
+  storage-class:
+    type: string
+    description: Optional STANDARD|NEARLINE|COLDLINE|ARCHIVE
+  path:
+    type: string
+    description: Optional object prefix (≤1024B, no leading /)
+  region:
+    type: string
+    description: Optional region; must match bucket-region if both set
+  bucket-region:
+    type: string
+    description: Optional region for the bucket; must equal region if both set
+  debug:
+    type: boolean
+    description: Enable debug mode (forbids production profile)
+    default: false
+  cluster-name:
+    type: string
+    default: ""
+    description: |
+      The name of the cluster. 
+      This option can only be set once per deployment.
+  profile:
+    type: string
+    default: "testing"
+    description: |
+      Profile representing the scope of deployment, and used to tune resource allocation.
+      Allowed values are: "production" or "testing". If production is set debug mode can not be True.
